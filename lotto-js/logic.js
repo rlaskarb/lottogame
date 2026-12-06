@@ -80,7 +80,7 @@ function performAdvancedAnalysis() {
   advancedStats.overdueNumbers.sort((a, b) => a - b);
 }
 
-// 5% 확률로 나오는 멘트와 영상 파일 매칭
+// 20% 확률로 나오는 멘트와 영상 파일 매칭
 
 const RARE_DATA = {
   hot: {
