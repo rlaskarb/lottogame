@@ -260,22 +260,29 @@
   text-align: center;
 }
 
-.btn-delete-selected {
-  background: #ef4444;
-  border: none;
-  color: #ffffff;
-  padding: 6px 12px;
+.btn-delete-selected,
+.btn-delete-all {
+  background: #252b3b; /* 닫기 버튼과 동일한 다크 슬레이트 배경 추가 */
+  color: #f1f5f9;
+  padding: 6px 10px;
   border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
-  font-size: 13px;
-  font-weight: bold;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+  font-weight: 500;
   transition: all 0.2s ease;
 }
 
-.btn-delete-selected:hover {
+.btn-delete-selected:hover,
+.btn-delete-all:hover {
   background: #dc2626;
+  border-color: #ef4444;
   transform: scale(1.03);
+}
+
+.history-row.selected {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(239, 68, 68, 0.55) !important;
 }
 
 .history-checkbox {
@@ -384,8 +391,9 @@
   }
 
   .number-api {
-    gap: 6px;
-    padding: 10px 4px;
+    width: 100%;
+    gap: 5px;
+    padding: 10px 0;
   }
 
   .stats-grid {
@@ -408,7 +416,7 @@
   }
 
   .stats-box2 .stat-box2-container h2 {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .strategy-badge {
@@ -425,9 +433,22 @@
   }
 
   .btn-delete-selected,
+  .btn-delete-all,
   .btn-close-history {
-    padding: 7px 7px;
-    font-size: 13px;
+    font-size: 12px;
+  }
+
+  .badge-text {
+    display: none;
+  }
+
+  .strategy-badge {
+    min-width: auto;
+    padding: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 5px;
+    text-align: center;
   }
 }
 

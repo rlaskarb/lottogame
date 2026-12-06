@@ -86,7 +86,7 @@ const RARE_DATA = {
   hot: {
     file: "hot.mp4",
     color: "#D32F2F",
-    title: "🔥 전설의 불꽃 감지!",
+    title: "🐦‍🔥 전설의 불꽃 감지!",
     desc: "뜨거운 당첨 기운이 폭발합니다!<br>거부할 수 없는 <span class='highlight'>대세의 흐름</span>이<br>당신을 1등으로 이끕니다.",
   },
   cold: {
@@ -319,15 +319,15 @@ function saveToMyHistory(numbers, type, isRare) {
   if (isRare) {
     // 레어 전용 이름 맵핑
     const rareTitles = {
-      hot: "🔥 전설의 불꽃", // Hot 레어
+      hot: "🐦‍🔥 전설의 불꽃", // Hot 레어
       cold: "💎 심해의 보물", // Cold 레어
       overdue: "🌑 심연의 지배자", // Overdue 레어
       random: "👑 행운의 여신", // Random 레어
     };
     // 덮어쓰기
     info = {
-      name: rareTitles[type], // 위에서 정한 전설의 이름
-      color: "#222", // 뱃지 배경은 '레어' 느낌 나게 블랙(Dark) 유지
+      ...info,
+      name: rareTitles[type] || info.name, // 위에서 정한 전설의 이름
     };
   }
 
@@ -361,7 +361,7 @@ function renderMyHistory() {
 
   if (myHistory.length === 0) {
     listContainer.innerHTML =
-      "<p style='text-align:center; color:white;'>아직 생성된 기록이 없습니다.</p>";
+      "<p style='text-align:center; color:#94a3b8; margin-top:30px;'>아직 생성된 기록이 없습니다.</p>";
     return;
   }
 
@@ -370,13 +370,13 @@ function renderMyHistory() {
   myHistory.forEach((item) => {
     const row = document.createElement("div");
     row.className = "history-row";
+    row.style.cursor = "pointer";
 
     // 레어 아이템 배경 처리
     if (item.isRare) {
-      row.style.background = "linear-gradient(to right, #f3e5f5, #fff)";
-      row.style.border = "1px solid #E040FB";
-    } else {
-      row.style.background = "rgba(255,255,255,0.9)";
+      row.style.background = "linear-gradient(135deg, #2b1e3d, #222736)";
+      row.style.border = "1px solid rgba(224, 64, 251, 0.55)";
+      row.style.boxShadow = "0 0 12px rgba(224, 64, 251, 0.15)";
     }
 
     // 공 HTML 생성
@@ -386,15 +386,39 @@ function renderMyHistory() {
       ballsHtml += `<div class="number-circle ${colorClass} history-ball">${num}</div>`;
     });
 
+    const safeTypeName =
+      typeof item.typeName === "string" ? item.typeName : "🍀 기타";
+
+    const spaceIndex = safeTypeName.indexOf(" ");
+    let badgeEmoji = safeTypeName;
+    let badgeText = "";
+
+    if (spaceIndex !== -1) {
+      badgeEmoji = safeTypeName.slice(0, spaceIndex);
+      badgeText = safeTypeName.slice(spaceIndex + 1);
+    }
+
     row.innerHTML = `
-            <div style="display:flex; align-items:center;">
-                <input type="checkbox" class="history-checkbox" value="${item.id}">
-                <span class="strategy-badge" style="background:${item.typeColor}">${item.typeName}</span>
-            </div>
-            <div class="balls-wrapper">
-                ${ballsHtml}
-            </div>
+          <div style="display:flex; align-items:center;">
+            <input type="checkbox" class="history-checkbox" value="${item.id}">
+            <span class="strategy-badge" style="background:${item.typeColor}">
+              <span class="badge-emoji">${badgeEmoji}</span>
+              <span class="badge-text">${badgeText}</span>
+            </span>
+          </div>
+          <div class="balls-wrapper">
+            ${ballsHtml}
+          </div>
         `;
+    //어디를 클릭해도 체크박스 토글하기
+    row.addEventListener("click", (e) => {
+      const checkbox = row.querySelector(".history-checkbox");
+      if (e.target.type !== "checkbox") {
+        checkbox.checked = !checkbox.checked;
+      }
+      row.classList.toggle("selected", checkbox.checked);
+    });
+
     listContainer.appendChild(row);
   });
 }
@@ -440,4 +464,26 @@ function deleteSelectedItems() {
   // 5. 저장 및 화면 갱신
   localStorage.setItem("my_lotto_history", JSON.stringify(myHistory));
   renderMyHistory(); // 리스트 다시 그리기
+}
+
+//전체 삭제 함수
+function deleteAllItems() {
+  const myHistory = JSON.parse(
+    localStorage.getItem("my_lotto_history") || "[]",
+  );
+  if (myHistory.length === 0) {
+    alert("삭제할 기록이 없습니다!");
+    return;
+  }
+
+  //실수로 눌렀을때 대비해 확인창 띄우기
+  if (!confirm("저장된 기록을 전부 삭제 하겠습니까?")) {
+    return;
+  }
+
+  // localStrotage 에서 'my-lotto_history' 키자체를 통째로 삭제
+  localStorage.removeItem("my_lotto_history");
+
+  // 화면 다시 그리기
+  renderMyHistory();
 }

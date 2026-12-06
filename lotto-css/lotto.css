@@ -47,7 +47,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
 }
 
 .history-row {
@@ -137,7 +137,7 @@
 .number-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 15px;
   justify-content: center;
 }
 
@@ -163,7 +163,7 @@
 .simple-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-  gap: 18px;
+  gap: 13px;
   padding: 10px;
 }
 
@@ -217,8 +217,8 @@
 
 .frequency-text {
   margin-top: 12px;
-  font-size: 15px;
-  color: #cbd5e1;
+  font-size: 16px;
+  color: #f1f5f9;
   font-weight: 600;
 }
 
@@ -373,8 +373,8 @@
   }
 
   .history-row {
-    width: 98%;
-    padding: 6px 4px;
+    width: 100%;
+    padding: 5px;
   }
 
   .round-badge {
@@ -383,8 +383,7 @@
     margin-right: 2px;
   }
 
-  .ten-wrapper,
-  .balls-wrapper {
+  .ten-wrapper {
     gap: 4px;
   }
 
@@ -414,7 +413,7 @@
   }
 
   .number-list {
-    gap: 5px;
+    gap: 6px;
   }
 
   .analysis-section {
@@ -428,8 +427,8 @@
 
   .simple-grid {
     grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
-    gap: 8px 4px;
-    padding: 4px;
+    gap: 2px;
+    padding: 1px;
   }
 
   .number-circle {
