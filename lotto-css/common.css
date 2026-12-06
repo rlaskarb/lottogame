@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 * {
@@ -24,10 +24,6 @@ html,
 button,
 input,
 textarea,
-.rare-text-box {
-  font-family: "Roboto", "Noto Sans KR", sans-serif !important;
-}
-
 #rare-text-box,
 #rare-title,
 #rare-desc {
@@ -39,12 +35,38 @@ html {
 }
 
 body {
-  background-color: #f4f7f6;
-  color: #333;
+  min-height: 100vh;
+  background-color: #0f1117;
+  color: #f1f5f9;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* 다크모드 전용 스크롤바 (전체 화면 및 생성 기록 리스트) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a3142;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b445b;
+}
+
+/* =========================================================
+   공통 레이아웃 & 헤더
+========================================================= */
 .container {
   width: 78%;
+  max-width: 1560px;
   margin: 20px auto;
   border-radius: 20px;
 }
@@ -55,68 +77,46 @@ body {
 }
 
 .header h1 {
-  color: #333;
+  color: #f1f5f9;
   font-size: 2.5em;
   margin-bottom: 10px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .header p {
-  color: #666;
+  color: #94a3b8;
   font-size: 1.2em;
 }
 
-/* 
-
-
-
-
-
-1900 px
-
-
-
-
-*/
+/* =========================================================
+   반응형: 노트북 / 일반 데스크톱 (1900px 이하)
+========================================================= */
 @media (max-width: 1900px) {
   .container {
     width: 100%;
-    margin: 20px auto;
-    border-radius: 20px;
+    max-width: none;
   }
 
   .header h1 {
-    margin: 50px auto 5px;
+    margin: 40px auto 8px;
   }
 }
 
-/* 
-
-
-
-
-768 px
-
-
-
-
-
-*/
-
+/* =========================================================
+   반응형: 태블릿 / 모바일 (768px 이하)
+========================================================= */
 @media (max-width: 768px) {
   .container {
     width: 95%;
-    margin: 30px auto;
+    margin: 24px auto;
   }
 
   .header {
-    text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
   }
 
   .header h1 {
-    color: #333;
     font-size: 1.7em;
-    margin-bottom: 10px;
+    margin: 10px auto;
   }
 }

@@ -1,77 +1,67 @@
-/* 1등 기원 번호 생성 */
-
+/* =========================================================
+   상단 메인 레이아웃 (1등 기원 번호 생성 & 실시간 당첨 정보)
+========================================================= */
 .lotto-section {
   width: 99%;
-  margin: 0 auto;
+  margin: 0 auto 40px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
-  margin-bottom: 40px;
 }
 
 .generator-box {
   width: 100%;
-  height: 440px;
+  min-height: 440px;
   margin: 0 auto;
-  background: linear-gradient(45deg, #1a237e, #0d47a1);
-  border: 2px solid #ffd700;
-  padding: 0 10px;
+  background: #181c26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 15px;
   border-radius: 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-  h2 {
-    margin: 5px 0;
-    font-size: 50px;
-    color: #feca57;
-  }
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
 }
 
+.generator-box h2 {
+  margin: 5px 0;
+  font-size: 46px;
+  color: #feca57;
+}
+
+/* 추첨 볼 영역 */
 .number-display {
   width: 100%;
-  margin: 0 auto;
   display: flex;
   justify-content: center;
-  gap: 40px;
+  gap: 32px;
   margin: 35px 0;
   flex-wrap: nowrap;
 }
 
 .lotto-ball {
-  width: 90px;
-  height: 90px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  font-size: 35px;
-  color: white;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  font-size: 34px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset -2px -2px 6px rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.3);
   animation: bounce 0.6s ease-in-out;
 }
 
-/*  */
-.ball-1 {
-  background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-}
-.ball-2 {
-  background: linear-gradient(45deg, #feca57, #ff9ff3);
-}
-.ball-3 {
-  background: linear-gradient(45deg, #48cae4, #0077b6);
-}
-.ball-4 {
-  background: linear-gradient(45deg, #06ffa5, #00d2d3);
-}
-.ball-5 {
-  background: linear-gradient(45deg, #ff9ff3, #f368e0);
-}
-.ball-6 {
-  background: linear-gradient(45deg, #ff6348, #ff4757);
+/* 초기(?) 대기 상태 구슬 스타일 (번호 생성 후 .ball-10~50 색상이 우선 적용되도록 :where 사용) */
+:where(.lotto-ball) {
+  background: radial-gradient(circle at 35% 35%, #2e3548, #1c212e);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
 }
 
 @keyframes bounce {
@@ -90,54 +80,75 @@
   }
 }
 
+/* 4가지 전략 버튼 */
 .number-btn {
   width: 100%;
   margin: 0 auto;
   display: grid;
-  gap: 7px;
+  gap: 10px;
   grid-template-columns: repeat(4, 1fr);
 }
 
 .btn {
-  background: linear-gradient(45deg, #ffd700, #ffa500);
-  color: #1a237e;
-  border: none;
-  padding: 12px 15px;
-  border-radius: 15px;
-  font-size: 20px;
+  background: #252b3b;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 13px 12px;
+  border-radius: 14px;
+  font-size: 19px;
   font-weight: 800;
   cursor: pointer;
-  transition: all 0.3s ease;
-  margin: 20px 6px 5px;
+  transition: all 0.2s ease;
+  margin: 15px 0 5px;
   white-space: nowrap;
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.btn:hover,
-.btn1:hover {
-  background: linear-gradient(45deg, #ffa500, #ff8c00);
+.btn:hover {
+  background: #2f374b;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
-.btn:active,
-.btn1:active {
-  transform: translateY(0);
+.btn[data-type="hot"]:hover {
+  border-color: rgba(239, 68, 68, 0.6);
+}
+.btn[data-type="cold"]:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+}
+.btn[data-type="overdue"]:hover {
+  border-color: rgba(245, 158, 11, 0.6);
+}
+.btn[data-type="random"]:hover {
+  border-color: rgba(52, 211, 153, 0.6);
 }
 
-/*  실시간 당첨 정보 */
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* =========================================================
+   실시간 당첨 정보 & 누적 통계 정보
+========================================================= */
 .stats-box {
   width: 100%;
-  max-height: 440px;
+  min-height: 440px;
   margin: 0 auto;
-  background: linear-gradient(45deg, #1a237e, #283593);
+  background: #181c26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 15px;
-  padding: 20px;
-  color: white;
-  box-shadow: 0 10px 25px rgba(26, 35, 126, 0.2);
+  padding: 22px;
+  color: #f1f5f9;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.stats-box hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 18px 0;
 }
 
 .latest-draw-container {
@@ -145,21 +156,22 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 20px;
-  font-size: 28px;
-  margin: 20px 0;
+  gap: 16px;
+  font-size: 26px;
+  margin: 16px 0;
 }
 
 .number-api {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 16px;
   justify-content: center;
   align-items: center;
-  padding: 10px 0;
-  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.3);
-  border-radius: 15px;
+  padding: 12px 8px;
+  background: #222736;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
 }
 
 .bonus-wrapper {
@@ -169,73 +181,79 @@
   align-items: center;
 }
 
-/* 누적 통계번호 */
+/* 누적 통계 그리드 */
 .stats-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
 }
 
 .stat-item {
   width: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 15px;
-  border-radius: 10px;
+  background: #222736;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px 10px;
+  border-radius: 12px;
   text-align: center;
 }
 
 .stat-number {
   font-size: 2em;
   font-weight: bold;
+  color: #f1f5f9;
   margin-bottom: 5px;
 }
 
 .stat-label {
   font-size: 0.9em;
-  opacity: 0.8;
+  color: #94a3b8;
 }
 
-/* 나의 생성기록 */
-
+/* =========================================================
+   나의 생성 기록 (토글 뷰)
+========================================================= */
 .stats-box2 {
   display: none;
+}
 
-  .stat-box2-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
+.stats-box2 .stat-box2-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
 }
 
 .my-history-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  height: 350px;
+  height: 340px;
   overflow-y: auto;
+  padding-right: 4px;
 }
 
 .btn-close-history {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  color: white;
-  padding: 5px 10px;
-  border-radius: 15px;
+  background: #252b3b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
+  transition: background-color 0.2s ease;
 }
+
 .btn-close-history:hover {
-  background: rgba(255, 255, 255, 0.4);
+  background: #2f374b;
 }
 
 .strategy-badge {
-  font-size: 16px;
-  padding: 3px 8px;
-  border-radius: 10px;
-  color: #fff;
+  font-size: 15px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #ffffff;
   font-weight: bold;
   margin-right: 5px;
   min-width: 50px;
@@ -243,272 +261,194 @@
 }
 
 .btn-delete-selected {
-  background: #ff5252; /* 네온 레드 */
+  background: #ef4444;
   border: none;
-  color: white;
-  padding: 5px 12px;
-  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 13px;
   font-weight: bold;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .btn-delete-selected:hover {
-  background: #ff1744;
-  transform: scale(1.05);
+  background: #dc2626;
+  transform: scale(1.03);
 }
 
-/*  리스트 옆 체크박스 */
 .history-checkbox {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   margin-right: 12px;
   cursor: pointer;
-  accent-color: #ff1744;
+  accent-color: #ef4444;
 }
 
+/* =========================================================
+   반응형: 노트북 / 일반 데스크톱 (1900px 이하)
+========================================================= */
 @media (max-width: 1900px) {
-  /* 1등 기원 번호 생성 */
   .lotto-section {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: 1fr;
     gap: 20px;
   }
 
   .generator-box,
   .stats-box {
     width: 95%;
-    margin: 20px auto;
+    margin: 10px auto;
   }
 
-  .generator-box {
-    width: 95%;
-
-    h2 {
-      margin: 25px 0 10px;
-      font-size: 50px;
-      color: #feca57;
-    }
+  .generator-box h2 {
+    margin: 15px 0 10px;
+    font-size: 44px;
   }
 
   .number-display {
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-    margin: 35px 0;
-    flex-wrap: nowrap;
+    gap: 28px;
   }
 
   .number-btn {
-    width: 90%;
-    margin: 0 auto;
-    display: grid;
-    gap: 1px;
-    grid-template-columns: repeat(4, 1fr);
+    width: 92%;
+    gap: 10px;
   }
 
   .btn {
-    background: linear-gradient(45deg, #ffd700, #ffa500);
-    color: #1a237e;
-    border: none;
-    padding: 10px 5px;
-    border-radius: 15px;
-    font-size: 22px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin: 20px 6px 5px;
-    white-space: wrap;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  }
-
-  /* 실시간 당첨번호 */
-  .latest-draw-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    font-size: 28px;
-    margin: 20px 0;
+    padding: 12px 8px;
+    font-size: 20px;
+    white-space: normal;
   }
 }
 
+/* =========================================================
+   반응형: 태블릿 / 모바일 (768px 이하)
+========================================================= */
 @media (max-width: 768px) {
-  /* 1등기원 생성번호  */
   .lotto-section {
     width: 100%;
-    margin: 30px auto;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
+    margin: 20px auto;
+    gap: 14px;
   }
 
   .generator-box {
     width: 100%;
-    margin: 0 auto;
-    border-radius: 15px;
-    padding: 20px 0;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    h2 {
-      font-size: 32px;
-    }
+    min-height: auto;
+    padding: 22px 12px;
+  }
+
+  .generator-box h2 {
+    font-size: 28px;
   }
 
   .number-display {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 30px 0;
+    gap: 8px;
+    margin: 24px 0;
   }
 
   .lotto-ball {
-    width: 47px;
-    height: 47px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
+    width: 50px;
+    height: 50px;
     font-size: 21px;
   }
 
   .number-btn {
+    width: 100%;
     grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
   .btn {
-    padding: 7px 9px;
-    border-radius: 10px;
-    font-size: 18px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 12px 11px;
-    margin: 5px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    padding: 7px 7px;
+    border-radius: 12px;
+    font-size: 15px;
+    margin: 0;
   }
-
-  /* 실시간 당첨정보 */
 
   .stats-box {
     width: 100%;
-    max-height: 530px;
-    border-radius: 15px;
-    padding: 3px;
-    color: white;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    min-height: auto;
+    max-height: none;
+    padding: 16px 12px;
+  }
 
-    h2 {
-      margin: 10px;
-    }
+  .stats-box h2 {
+    font-size: 22px;
   }
 
   .latest-draw-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    font-size: 23px;
-    margin: 15px 0;
+    gap: 12px;
+    font-size: 20px;
+    margin: 12px 0;
   }
 
   .number-api {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    justify-content: center;
+    gap: 6px;
+    padding: 10px 4px;
   }
 
-  /* 누적 통계 정보 */
   .stats-grid {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 10px;
-    margin: 20px 0;
+    display: none;
+  }
+  .stats-h2 {
+    display: none;
   }
 
   .stat-item {
-    width: 90%;
-    margin: 0 auto;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 3px;
-    border-radius: 10px;
-    text-align: center;
+    padding: 12px;
   }
 
   .stat-number {
-    font-size: 25px;
-    font-weight: bold;
-    margin-bottom: 5px;
+    font-size: 24px;
   }
 
   .stat-label {
-    font-size: 18px;
-    opacity: 0.8;
+    font-size: 15px;
   }
 
-  /* 나의 생성 기록 */
-
-  .stats-box2 {
-    display: none;
-
-    .stat-box2-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-
-      h2 {
-        font-size: 24px;
-      }
-    }
-  }
-
-  .my-history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    overflow-y: auto;
+  .stats-box2 .stat-box2-container h2 {
+    font-size: 20px;
   }
 
   .strategy-badge {
     font-size: 12px;
-    padding: 4px 5px;
-    margin-right: 1px;
-    min-width: 50px;
-    text-align: center;
+    padding: 4px 6px;
+    margin-right: 4px;
+    min-width: 44px;
   }
 
   .history-checkbox {
-    width: 15px;
-    height: 15px;
-    margin-right: 5px;
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
   }
 
-  .btn-delete-selected {
-    padding: 7px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    transition: all 0.2s;
-  }
-
+  .btn-delete-selected,
   .btn-close-history {
-    padding: 7px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 12px;
+    padding: 7px 7px;
+    font-size: 13px;
+  }
+}
+
+/* Z 폴드 접은 화면 및 슬림 스마트폰 (380px 이하) */
+@media (max-width: 380px) {
+  .generator-box h2 {
+    font-size: 24px;
+  }
+
+  .number-display {
+    gap: 6px;
+  }
+
+  .lotto-ball {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .btn {
+    padding: 7px 7px;
+    font-size: 14px;
   }
 }
