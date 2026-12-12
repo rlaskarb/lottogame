@@ -5,7 +5,7 @@
 
 ##  [👉 서비스 바로가기 ](https://barolotto.com) 
 
-<img width="2560" height="2565" alt="image" src="https://github.com/user-attachments/assets/f9803ce2-9621-401a-bb6c-b12ea52a7293" />
+<img width="2560" height="3573" alt="barolottoimg" src="https://github.com/user-attachments/assets/efc02b03-e974-46e1-b2e9-7373a2045eb5" />
 
 
 
