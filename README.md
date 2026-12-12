@@ -46,7 +46,7 @@
 - 모바일·폴더블폰·데스크톱 해상도에 대응하는 **다크 슬레이트 반응형 디자인**을 적용했습니다.
 - `sitemap.xml`, Open Graph 태그, 이용 가이드 및 정책 페이지(`about.html`, `privacy.html`)를 구축하고 실제 도메인(`barolotto.com`)에 HTTPS를 적용했습니다.
 
-[🔝 맨 위로 가기](#로또-데이터-분석-lotto-data-analysis)
+[🔝 맨 위로 가기](#Top)
 
 
 
