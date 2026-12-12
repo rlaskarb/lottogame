@@ -3,8 +3,8 @@
   "short_name": "로또제조기",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f7f6",
-  "theme_color": "#1e2a4a",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117",
   "icons": [
     {
       "src": "./lotto-data/lottos.png",

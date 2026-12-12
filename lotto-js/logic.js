@@ -429,6 +429,7 @@ function toggleStatsView(mode) {
   const historyBox = document.getElementById("myHistorySection");
 
   if (mode === "history") {
+    renderMyHistory(); // 열때마다 최신 저장목록불러오기
     defaultBox.style.display = "none";
     historyBox.style.display = "block"; // 혹은 flex
   } else {

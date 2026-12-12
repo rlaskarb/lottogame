@@ -151,6 +151,31 @@
   margin: 18px 0;
 }
 
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-open-history {
+  background: #252b3b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btn-open-history:hover {
+  background: #2f374b;
+  border-color: rgba(254, 202, 87, 0.5);
+}
+
 .latest-draw-container {
   display: flex;
   flex-direction: column;
@@ -381,7 +406,17 @@
   }
 
   .stats-box h2 {
-    font-size: 22px;
+    font-size: 20px;
+  }
+
+  .stats-header {
+    gap: 3px;
+  }
+
+  .btn-open-history {
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 500;
   }
 
   .latest-draw-container {

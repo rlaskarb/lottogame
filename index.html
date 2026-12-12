@@ -39,12 +39,9 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
+    <meta name="color-scheme" content="dark" />
     <link rel="apple-touch-icon" href="./lotto-data/lottos.png" />
-
     <link rel="manifest" href="manifest.json" />
-
-    <meta name="color-scheme" content="light only" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -98,7 +95,15 @@
         </div>
 
         <div class="stats-box" id="defaultStats">
-          <h2>📈 실시간 당첨 정보</h2>
+          <div class="stats-header">
+            <h2>📈 실시간 당첨 정보</h2>
+            <button
+              class="btn-open-history"
+              onclick="toggleStatsView('history')"
+            >
+              💾 생성 기록
+            </button>
+          </div>
           <div class="latest-draw-container">
             <h3 id="drawRound">로딩 중...</h3>
             <div id="latestNumbers" class="number-api"></div>
@@ -127,7 +132,7 @@
             <h2>💾 나의 생성 기록</h2>
             <div>
               <button class="btn-delete-all" onclick="deleteAllItems()">
-                전체삭제
+                전체 삭제
               </button>
 
               <button
