@@ -97,6 +97,7 @@ function updateHistoryCountBadge(count) {
 }
 
 // 1. 상단 통계 정보 업데이트 (회차 · 최다/최소 출현 횟수 포함)
+// 1. 상단 통계 정보 업데이트 (회차 · 최다/최소 · 구간별 비율 & 평균 패턴)
 function updateStatistics() {
   document.getElementById("totalDraws").textContent =
     `${lottoHistory.length.toLocaleString("ko-KR")}회`;
@@ -111,6 +112,73 @@ function updateStatistics() {
     document.getElementById("leastFrequent").textContent =
       `${leastFrequent[0]}번 (${leastFrequent[1]}회)`;
   }
+
+  renderRangeStatistics();
+}
+
+// 1-2. 번호대(색상)별 누적 출현 비율 & 역대 평균 홀짝·합계 계산
+function renderRangeStatistics() {
+  const barTrack = document.getElementById("rangeBarTrack");
+  const legend = document.getElementById("rangeLegend");
+  const summaryEl = document.getElementById("patternSummary");
+  if (!barTrack || !legend || !lottoHistory.length) return;
+
+  const ranges = [
+    { key: "10", label: "1~10", min: 1, max: 10, count: 0 },
+    { key: "20", label: "11~20", min: 11, max: 20, count: 0 },
+    { key: "30", label: "21~30", min: 21, max: 30, count: 0 },
+    { key: "40", label: "31~40", min: 31, max: 40, count: 0 },
+    { key: "50", label: "41~45", min: 41, max: 45, count: 0 },
+  ];
+
+  let totalBalls = 0;
+  let oddCount = 0;
+  let totalSum = 0;
+
+  lottoHistory.forEach((draw) => {
+    const mainNums = draw.slice(0, 6);
+    mainNums.forEach((num) => {
+      totalBalls += 1;
+      totalSum += num;
+      if (num % 2 === 1) oddCount += 1;
+
+      const target = ranges.find((r) => num >= r.min && num <= r.max);
+      if (target) target.count += 1;
+    });
+  });
+
+  if (totalBalls === 0) return;
+
+  // 평균 합계 & 홀짝 비율 배지 갱신
+  const avgSum = Math.round(totalSum / lottoHistory.length);
+  const oddPct = ((oddCount / totalBalls) * 100).toFixed(1);
+  const evenPct = (100 - Number(oddPct)).toFixed(1);
+
+  if (summaryEl) {
+    summaryEl.textContent = `평균 합계 ${avgSum} · 홀 ${oddPct}% : 짝 ${evenPct}%`;
+  }
+
+  // 5색 막대 그래프 & 하단 퍼센트 범례 생성
+  barTrack.innerHTML = ranges
+    .map((r) => {
+      const pct = ((r.count / totalBalls) * 100).toFixed(1);
+      return `<div class="range-bar-seg seg-${r.key}" style="width:${pct}%" title="${r.label}번대: ${pct}% (${r.count.toLocaleString("ko-KR")}회)"></div>`;
+    })
+    .join("");
+
+  legend.innerHTML = ranges
+    .map((r) => {
+      const pct = ((r.count / totalBalls) * 100).toFixed(1);
+      return `
+        <div class="range-legend-item">
+          <span class="range-legend-top">
+            <span class="range-dot dot-${r.key}"></span>${r.label}
+          </span>
+          <span class="range-percent">${pct}%</span>
+        </div>
+      `;
+    })
+    .join("");
 }
 
 // 2. 번호대별 색상 클래스 반환

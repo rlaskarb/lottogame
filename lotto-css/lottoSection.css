@@ -727,6 +727,158 @@
   accent-color: #e11d48;
 }
 
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 0; /* 기존 auto -> 0으로 변경 */
+}
+
+/* =========================================================
+   번호대(색상)별 누적 출현 비율 & 역대 평균 패턴 위젯
+========================================================= */
+.range-stats-box {
+  margin-top: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 14px;
+}
+
+.range-stats-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.range-stats-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.pattern-summary {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* 5색 가로 스택 막대 그래프 */
+.range-bar-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  background: #e2e8f0;
+  padding: 2px;
+}
+
+.range-bar-seg {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.range-bar-seg.seg-10 {
+  background: linear-gradient(90deg, #ffd43b, #f59f00);
+}
+.range-bar-seg.seg-20 {
+  background: linear-gradient(90deg, #4dabf7, #228be6);
+}
+.range-bar-seg.seg-30 {
+  background: linear-gradient(90deg, #ff8787, #fa5252);
+}
+.range-bar-seg.seg-40 {
+  background: linear-gradient(90deg, #adb5bd, #6c757d);
+}
+.range-bar-seg.seg-50 {
+  background: linear-gradient(90deg, #69db7c, #37b24d);
+}
+
+/* 하단 5개 구간 퍼센트 범례 */
+.range-legend {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.range-legend-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.range-legend-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.range-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.range-dot.dot-10 {
+  background: #f59f00;
+}
+.range-dot.dot-20 {
+  background: #228be6;
+}
+.range-dot.dot-30 {
+  background: #fa5252;
+}
+.range-dot.dot-40 {
+  background: #6c757d;
+}
+.range-dot.dot-50 {
+  background: #37b24d;
+}
+
+.range-percent {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+  .range-legend {
+    gap: 4px;
+  }
+
+  .range-legend-top {
+    font-size: 0.66rem;
+  }
+
+  .range-percent {
+    font-size: 0.76rem;
+  }
+}
+
 /* =========================================================
    반응형: 태블릿 (1024px 이하)
 ========================================================= */
