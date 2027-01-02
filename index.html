@@ -21,7 +21,7 @@
     <meta property="og:title" content="바로쓰는 로또 생성기" />
     <meta
       property="og:description"
-      content=" 4가지 분석 전략으로 완성하는 스마트 로또!"
+      content="4가지 분석 전략으로 완성하는 스마트 로또!"
     />
     <meta
       property="og:image"
@@ -34,25 +34,31 @@
 
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="color-scheme" content="light" />
     <link rel="apple-touch-icon" href="./lotto-data/lottos.png" />
     <link rel="manifest" href="manifest.json" />
+
+    <!-- Pretendard + Roboto 웹폰트 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Roboto:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./lotto-css/common.css?v=1.6" />
-    <link rel="stylesheet" href="./lotto-css/lotto.css?v=1.6" />
-    <link rel="stylesheet" href="./lotto-css/lottoSection.css?v=1.6" />
-    <link rel="stylesheet" href="./lotto-css/rare.css?v=1.6" />
-    <link rel="stylesheet" href="./lotto-css/guide.css?v=1.6" />
+
+    <!-- 캐시 갱신 버전 v=2.0 -->
+    <link rel="stylesheet" href="./lotto-css/common.css?v=2.0" />
+    <link rel="stylesheet" href="./lotto-css/lottoSection.css?v=2.0" />
+    <link rel="stylesheet" href="./lotto-css/lotto.css?v=2.0" />
+    <link rel="stylesheet" href="./lotto-css/rare.css?v=2.0" />
+    <link rel="stylesheet" href="./lotto-css/guide.css?v=2.0" />
+
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7324189693309113"
@@ -61,88 +67,173 @@
   </head>
 
   <body>
-    <main class="container">
-      <div class="header">
-        <h1>🎰 바로쓰는 로또 생성기</h1>
-      </div>
-
-      <section class="lotto-section">
-        <div class="generator-box">
-          <h2>🎯 1등 기원 번호 생성</h2>
-
-          <div class="number-display" id="lottoNumbers">
-            <div class="lotto-ball ball-1">?</div>
-            <div class="lotto-ball ball-2">?</div>
-            <div class="lotto-ball ball-3">?</div>
-            <div class="lotto-ball ball-4">?</div>
-            <div class="lotto-ball ball-5">?</div>
-            <div class="lotto-ball ball-6">?</div>
+    <!-- 상단 내비게이션 헤더 -->
+    <header class="top-header">
+      <div class="top-header-inner">
+        <a href="./" class="brand-wrap">
+          <span class="brand-icon" aria-hidden="true">🎟️</span>
+          <div class="brand-text">
+            <h1>바로쓰는 로또 생성기</h1>
+            <p>4가지 분석 전략으로 완성하는 스마트 로또!</p>
           </div>
+        </a>
+
+        <nav class="top-nav" aria-label="서비스 메뉴">
+          <a href="./lotto-html/about.html" class="top-nav-link">서비스 소개</a>
+          <a href="./lotto-html/privacy.html" class="top-nav-link"
+            >개인정보처리방침</a
+          >
+          <button
+            type="button"
+            class="header-history-btn"
+            id="headerHistoryBtn"
+            onclick="openMyHistoryFromHeader()"
+          >
+            💾 나의 생성 기록
+            <span class="history-count-badge" id="headerHistoryCount">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 상단 2단 핵심 섹션: 추첨기 & 실시간 당첨 정보 -->
+      <section class="lotto-section">
+        <!-- 좌측: 유리 돔 로또 추첨기 & 번호 생성 -->
+        <div class="generator-box">
+          <div class="card-head">
+            <h2>🎯 1등 기원 번호 생성</h2>
+            <span class="selected-strategy-pill" id="selectedStrategyLabel">
+              🎲 4가지 전략 랜덤 추첨
+            </span>
+          </div>
+
+          <!-- 로또 추첨기(유리 돔) -->
+          <div class="lotto-machine" id="lottoMachine" aria-hidden="true">
+            <div class="machine-confetti">
+              <span class="confetti c1"></span>
+              <span class="confetti c2"></span>
+              <span class="confetti c3"></span>
+              <span class="confetti c4"></span>
+              <span class="confetti c5"></span>
+              <span class="confetti c6"></span>
+            </div>
+
+            <div class="machine-dome-wrap">
+              <div class="machine-cap"></div>
+              <div class="machine-dome">
+                <div class="dome-balls" id="domeBalls"></div>
+                <div class="dome-glass-shine"></div>
+              </div>
+              <div class="machine-ring"></div>
+              <div class="machine-handle" id="machineHandle">
+                <span class="handle-arm"></span>
+                <span class="handle-knob"></span>
+              </div>
+              <div class="machine-stand"></div>
+            </div>
+          </div>
+
+          <!-- 결과 공 트레이 -->
+          <div class="tray-wrap">
+            <div class="number-display" id="lottoNumbers">
+              <div class="lotto-ball ball-1">?</div>
+              <div class="lotto-ball ball-2">?</div>
+              <div class="lotto-ball ball-3">?</div>
+              <div class="lotto-ball ball-4">?</div>
+              <div class="lotto-ball ball-5">?</div>
+              <div class="lotto-ball ball-6">?</div>
+            </div>
+          </div>
+
+          <!-- 메인 골드 CTA 버튼 -->
+          <button type="button" class="btn-main-draw" id="mainDrawBtn">
+            <span class="draw-icon">🎱</span>
+            <span>행운의 추첨공 흔들기! (번호 생성)</span>
+          </button>
+
+          <!-- 4가지 파스텔 전략 버튼 -->
           <div class="number-btn">
-            <button class="btn strategy-btn" data-type="hot">
-              🔥많이 나온 번호
+            <button type="button" class="btn strategy-btn" data-type="hot">
+              🔥 많이 나온 번호
             </button>
-            <button class="btn strategy-btn" data-type="cold">
-              ❄️적게 나온 번호
+            <button type="button" class="btn strategy-btn" data-type="cold">
+              ❄️ 적게 나온 번호
             </button>
-            <button class="btn strategy-btn" data-type="overdue">
-              ⏰안 나온 번호
+            <button type="button" class="btn strategy-btn" data-type="overdue">
+              ⏰ 안 나온 번호
             </button>
-            <button class="btn strategy-btn" data-type="random">
-              🍀랜덤 번호
+            <button
+              type="button"
+              class="btn strategy-btn is-selected"
+              data-type="random"
+            >
+              🍀 랜덤 번호
             </button>
           </div>
         </div>
 
+        <!-- 우측: 실시간 당첨 정보 & 누적 통계 -->
         <div class="stats-box" id="defaultStats">
           <div class="stats-header">
             <h2>📈 실시간 당첨 정보</h2>
             <button
+              type="button"
               class="btn-open-history"
               onclick="toggleStatsView('history')"
             >
-              💾 생성 기록
+              💾 생성 기록 보기
             </button>
           </div>
+
           <div class="latest-draw-container">
-            <h3 id="drawRound">로딩 중...</h3>
+            <div class="latest-round-row">
+              <span class="live-badge">LIVE</span>
+              <h3 id="drawRound">로딩 중...</h3>
+            </div>
             <div id="latestNumbers" class="number-api"></div>
           </div>
+
           <hr />
-          <h2 class="stats-h2">📊누적 통계 정보</h2>
+
+          <h2 class="stats-h2">📊 누적 통계 정보</h2>
           <div class="stats-grid">
             <div class="stat-item">
-              <div class="stat-number" id="totalDraws">0</div>
               <div class="stat-label">총 데이터 입력 횟수</div>
+              <div class="stat-number" id="totalDraws">0회</div>
             </div>
             <div class="stat-item">
-              <div class="stat-number" id="mostFrequent">-</div>
               <div class="stat-label">최다 출현 번호</div>
+              <div class="stat-number" id="mostFrequent">-</div>
             </div>
             <div class="stat-item">
-              <div class="stat-number" id="leastFrequent">-</div>
               <div class="stat-label">최소 출현 번호</div>
+              <div class="stat-number" id="leastFrequent">-</div>
             </div>
           </div>
         </div>
 
-        <!-- 나의 생성 목록  -->
+        <!-- 우측 토글 뷰: 나의 생성 기록 -->
         <div class="stats-box stats-box2" id="myHistorySection">
           <div class="stat-box2-container">
             <h2>💾 나의 생성 기록</h2>
-            <div>
-              <button class="btn-delete-all" onclick="deleteAllItems()">
+            <div class="history-action-btns">
+              <button
+                type="button"
+                class="btn-delete-all"
+                onclick="deleteAllItems()"
+              >
                 전체 삭제
               </button>
-
               <button
+                type="button"
                 class="btn-delete-selected"
                 onclick="deleteSelectedItems()"
               >
                 선택 삭제
               </button>
-
               <button
+                type="button"
                 class="btn-close-history"
                 onclick="toggleStatsView('default')"
               >
@@ -155,28 +246,29 @@
         </div>
       </section>
 
+      <!-- 중단 2단 섹션: 최근 10회차 & 번호 통계 데이터 -->
       <section class="layout-wrapper">
-        <div class="history-section">
+        <div class="history-section card-panel">
           <h2>📋 최근 10회차 당첨 결과</h2>
           <div class="history-box">
             <div id="recentHistoryList"></div>
           </div>
         </div>
 
-        <div class="analysis-wrapper">
+        <div class="analysis-wrapper card-panel">
           <h2>🎯 번호 통계 데이터</h2>
           <div class="analysis-container">
             <div id="advancedAnalysis">
               <div class="analysis-grid">
-                <div class="analysis-item">
-                  <h3>🔥그동안 많이 나온 번호</h3>
+                <div class="analysis-item item-hot">
+                  <h3>🔥 그동안 많이 나온 번호</h3>
                   <div id="hotNumbers" class="number-list"></div>
                 </div>
-                <div class="analysis-item">
-                  <h3>❄️그동안 적게 나온 번호</h3>
+                <div class="analysis-item item-cold">
+                  <h3>❄️ 그동안 적게 나온 번호</h3>
                   <div id="coldNumbers" class="number-list"></div>
                 </div>
-                <div class="analysis-item">
+                <div class="analysis-item item-overdue">
                   <h3>⏰ 최근 10회 동안 안 나온 번호</h3>
                   <div id="overdueNumbers" class="number-list"></div>
                 </div>
@@ -186,19 +278,22 @@
         </div>
       </section>
 
-      <section class="analysis-section">
+      <!-- 번호별 출현 빈도 분석 -->
+      <section class="analysis-section card-panel">
         <h2>📊 번호별 출현 빈도 분석</h2>
-
         <div class="chart-container">
           <div id="frequencyChart"></div>
         </div>
       </section>
+
+      <!-- 하단 데이터 가이드 섹션 -->
       <section class="guide-section">
         <h2>📖 로또 데이터 분석 및 이용 가이드</h2>
 
         <div class="guide-grid">
-          <article class="guide-card">
-            <h3>📊 4가지 번호 추출 전략의 통계적 원리</h3>
+          <article class="guide-card guide-blue">
+            <div class="guide-badge-icon">📊</div>
+            <h3>4가지 번호 추출 전략의 통계적 원리</h3>
             <p>
               <strong>바로쓰는 로또 생성기</strong>는 단순 무작위 추첨 외에 역대
               동행복권 누적 데이터를 바탕으로 네 가지 선택 기준을 제공합니다.
@@ -213,8 +308,9 @@
             </p>
           </article>
 
-          <article class="guide-card">
-            <h3>🎲 로또 6/45 당첨 확률과 독립시행의 이해</h3>
+          <article class="guide-card guide-rose">
+            <div class="guide-badge-icon">🎲</div>
+            <h3>로또 6/45 당첨 확률과 독립시행의 이해</h3>
             <p>
               대한민국 로또 6/45는 45개의 숫자 중 6개를 순서와 관계없이 맞히는
               방식으로, 총 경우의 수는 <strong>8,145,060가지</strong>입니다.
@@ -227,8 +323,9 @@
             </p>
           </article>
 
-          <article class="guide-card">
-            <h3>💾 개인 기록 저장 및 빠른 데이터 조회 방식</h3>
+          <article class="guide-card guide-violet">
+            <div class="guide-badge-icon">💾</div>
+            <h3>개인 기록 저장 및 빠른 데이터 조회 방식</h3>
             <p>
               본 서비스는 별도의 회원가입이나 로그인 절차 없이 접속 즉시 모든
               기능을 무료로 이용할 수 있습니다. 사용자가 생성한 번호 조합을
@@ -240,8 +337,9 @@
             </p>
           </article>
 
-          <article class="guide-card">
-            <h3>🍀 건전한 복권 구매 및 이용 안내</h3>
+          <article class="guide-card guide-emerald">
+            <div class="guide-badge-icon">🍀</div>
+            <h3>건전한 복권 구매 및 이용 안내</h3>
             <p>
               복권은 일상의 소소한 즐거움을 위한 건전한 여가 문화로 즐기는 것이
               바람직합니다. 과도한 몰입이나 무리한 금액 구매는 지양해 주시고,
@@ -256,7 +354,7 @@
       </section>
     </main>
 
-    <!-- 하단 푸터 (필수 정책 페이지 연결) -->
+    <!-- 하단 푸터 -->
     <footer class="site-footer">
       <div class="footer-links">
         <a href="./lotto-html/about.html">서비스 소개</a>
@@ -268,22 +366,22 @@
         웹 도구이며, 당첨을 보장하지 않습니다.
       </p>
       <p class="footer-copy">
-        © 2026 바로쓰는 로또 생성기 (barolotto.com). All rights reserved.
+        © 2027 바로쓰는 로또 생성기 (barolotto.com). All rights reserved.
       </p>
     </footer>
 
-    <!-- 버튼클릭시 일반 모달창 -->
+    <!-- 일반 결과 모달창 -->
     <div id="strategyModal" class="modal-overlay">
       <div class="modal-content">
         <dl>
           <dt id="modalTitle"></dt>
           <dd id="modalMessage"></dd>
         </dl>
-        <button class="btn1" onclick="closeModal()">확인</button>
+        <button type="button" class="btn1" onclick="closeModal()">확인</button>
       </div>
     </div>
 
-    <!-- 20%확률의 모달창 -->
+    <!-- 20% 확률 레어 영상 오버레이 -->
     <div id="rare-overlay" class="hidden">
       <div class="video-container">
         <video id="rare-video" muted playsinline></video>
@@ -296,8 +394,8 @@
       </div>
     </div>
 
-    <script src="./lotto-js/logic.js?v=1.6"></script>
-    <script src="./lotto-js/ui.js?v=1.6"></script>
-    <script src="./lotto-js/api.js?v=1.6"></script>
+    <script src="./lotto-js/logic.js?v=2.0"></script>
+    <script src="./lotto-js/ui.js?v=2.0"></script>
+    <script src="./lotto-js/api.js?v=2.0"></script>
   </body>
 </html>

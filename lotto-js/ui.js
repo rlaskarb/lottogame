@@ -1,44 +1,142 @@
-// js/ui.js - 화면 렌더링 및 UI 인터랙션 담당
+// js/ui.js - 화면 렌더링, 유리 돔 추첨기 및 UI 인터랙션 담당
 
-// 1. 상단 통계 정보 업데이트
+// 0. 페이지 초기 로드 시 추첨기 공 생성 & 기록 개수 배지 세팅
+document.addEventListener("DOMContentLoaded", function () {
+  initLottoMachine();
+  const saved = JSON.parse(localStorage.getItem("my_lotto_history") || "[]");
+  updateHistoryCountBadge(saved.length);
+
+  // 모달 바깥 배경 클릭 시 닫기
+  const modal = document.getElementById("strategyModal");
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+});
+
+// 유리 돔 안에 18개의 알록달록한 3D 공 배치
+function initLottoMachine() {
+  const container = document.getElementById("domeBalls");
+  if (!container) return;
+
+  const sampleNums = [
+    3, 7, 11, 14, 18, 22, 25, 29, 31, 35, 38, 41, 43, 45, 5, 19, 27, 42,
+  ];
+  const positions = [
+    { left: 26, top: 118 },
+    { left: 50, top: 126 },
+    { left: 76, top: 128 },
+    { left: 102, top: 124 },
+    { left: 124, top: 114 },
+    { left: 36, top: 96 },
+    { left: 62, top: 102 },
+    { left: 88, top: 100 },
+    { left: 114, top: 94 },
+    { left: 22, top: 78 },
+    { left: 48, top: 76 },
+    { left: 74, top: 74 },
+    { left: 100, top: 76 },
+    { left: 126, top: 78 },
+    { left: 60, top: 54 },
+    { left: 88, top: 52 },
+    { left: 40, top: 58 },
+    { left: 110, top: 56 },
+  ];
+
+  container.innerHTML = "";
+  sampleNums.forEach((num, idx) => {
+    const ball = document.createElement("span");
+    const pos = positions[idx % positions.length];
+    ball.className = `dome-ball ${getBallColorClass(num)}`;
+    ball.textContent = num;
+    ball.style.left = `${pos.left}px`;
+    ball.style.top = `${pos.top}px`;
+    ball.style.setProperty("--delay", `${(idx * 0.18).toFixed(2)}s`);
+    container.appendChild(ball);
+  });
+}
+
+// 추첨기 흔들기 시작
+function startMachineShake() {
+  const machine = document.getElementById("lottoMachine");
+  if (!machine) return;
+
+  // 매번 다르게 튀도록 각 공의 이동 벡터를 랜덤 지정
+  machine.querySelectorAll(".dome-ball").forEach((ball) => {
+    const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    ball.style.setProperty("--dx1", `${r(-45, 45)}px`);
+    ball.style.setProperty("--dy1", `${r(-85, -25)}px`);
+    ball.style.setProperty("--dx2", `${r(-50, 50)}px`);
+    ball.style.setProperty("--dy2", `${r(-95, -15)}px`);
+    ball.style.setProperty("--dx3", `${r(-40, 40)}px`);
+    ball.style.setProperty("--dy3", `${r(-60, 15)}px`);
+    ball.style.setProperty(
+      "--shake-delay",
+      `${(Math.random() * 0.15).toFixed(2)}s`,
+    );
+  });
+
+  machine.classList.add("is-shaking");
+}
+
+// 추첨기 흔들기 정지
+function stopMachineShake() {
+  const machine = document.getElementById("lottoMachine");
+  if (machine) {
+    machine.classList.remove("is-shaking");
+  }
+}
+
+// 상단 헤더의 생성 기록 카운트 배지 갱신
+function updateHistoryCountBadge(count) {
+  const badge = document.getElementById("headerHistoryCount");
+  if (badge) {
+    badge.textContent = count;
+  }
+}
+
+// 1. 상단 통계 정보 업데이트 (회차 · 최다/최소 출현 횟수 포함)
 function updateStatistics() {
-  // data.js에 있는 변수들 사용
-  document.getElementById("totalDraws").textContent = lottoHistory.length;
+  document.getElementById("totalDraws").textContent =
+    `${lottoHistory.length.toLocaleString("ko-KR")}회`;
 
   if (Object.keys(numberFrequency).length > 0) {
     const frequencies = Object.entries(numberFrequency);
     const mostFrequent = frequencies.reduce((a, b) => (a[1] > b[1] ? a : b));
     const leastFrequent = frequencies.reduce((a, b) => (a[1] < b[1] ? a : b));
 
-    document.getElementById("mostFrequent").textContent = mostFrequent[0];
-    document.getElementById("leastFrequent").textContent = leastFrequent[0];
+    document.getElementById("mostFrequent").textContent =
+      `${mostFrequent[0]}번 (${mostFrequent[1]}회)`;
+    document.getElementById("leastFrequent").textContent =
+      `${leastFrequent[0]}번 (${leastFrequent[1]}회)`;
   }
 }
 
-// 2. [공통] 번호 색상 클래스 반환 헬퍼
+// 2. 번호대별 색상 클래스 반환
 function getBallColorClass(num) {
   if (num >= 1 && num <= 10) return "ball-10";
   if (num >= 11 && num <= 20) return "ball-20";
   if (num >= 21 && num <= 30) return "ball-30";
   if (num >= 31 && num <= 40) return "ball-40";
   if (num >= 41) return "ball-50";
-  return "ball-default";
+  return "";
 }
 
-// 3. [공통] 로또 공 HTML 요소 생성
+// 3. 로또 공 HTML 요소 생성
 function createBallElement(num, frequencyText = "") {
   const ballColorClass = getBallColorClass(num);
   const item = document.createElement("div");
-  item.className = "frequency-item";
+  item.className = frequencyText ? "frequency-item" : "latest-ball-item";
 
   const textHtml = frequencyText
     ? `<div class="frequency-text">${frequencyText}</div>`
     : "";
 
   item.innerHTML = `
-        <div class="number-circle ${ballColorClass}">${num}</div>
-        ${textHtml}
-    `;
+    <div class="number-circle ${ballColorClass}">${num}</div>
+    ${textHtml}
+  `;
   return item;
 }
 
@@ -63,9 +161,7 @@ function updateAdvancedAnalysis() {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    container.innerHTML = ""; // 초기화
-
-    // data.js의 advancedStats 데이터 사용
+    container.innerHTML = "";
     const statsData = advancedStats[containerId];
 
     if (!statsData || statsData.length === 0) {
@@ -75,8 +171,7 @@ function updateAdvancedAnalysis() {
 
     statsData.forEach((num) => {
       const tag = document.createElement("span");
-      const colorClass = getBallColorClass(num); // 공통 함수 활용
-
+      const colorClass = getBallColorClass(num);
       tag.className = `number-circle ${colorClass}`;
       tag.textContent = num;
       container.appendChild(tag);
@@ -84,53 +179,57 @@ function updateAdvancedAnalysis() {
   });
 }
 
-// 6. 메인 번호 표시 (애니메이션 포함)
+// 6. 메인 번호 표시 (번호별 입체 색상 적용 + 순차 팝 애니메이션)
 function displayNumbers(numbers) {
   const balls = document.querySelectorAll(".lotto-ball");
   balls.forEach((ball, index) => {
-    ball.textContent = numbers[index] || "?";
-    ball.style.animation = "none";
+    const num = numbers[index];
+    ball.classList.remove(
+      "ball-10",
+      "ball-20",
+      "ball-30",
+      "ball-40",
+      "ball-50",
+    );
+    ball.textContent = num || "?";
 
-    // 애니메이션 리플레이
+    if (num) {
+      const colorClass = getBallColorClass(num);
+      if (colorClass) ball.classList.add(colorClass);
+    }
+
+    ball.style.animation = "none";
     setTimeout(() => {
-      ball.style.animation = "bounce 0.6s ease-in-out";
-    }, index * 100);
+      ball.style.animation = "bounce 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+    }, index * 85);
   });
 }
 
-// 7. 최신 당첨 번호 그리기 (API 결과)
+// 7. 최신 당첨 번호 그리기
 function displayLatestDraw(data) {
   document.getElementById("drawRound").textContent =
-    `🎯 제 ${data.drwNo}회 당첨 번호`;
+    `제 ${data.drwNo}회 당첨 결과 (최근)`;
 
   const container = document.getElementById("latestNumbers");
   container.innerHTML = "";
 
-  // 당첨 번호 6개
   for (let i = 1; i <= 6; i++) {
     const num = data[`drwtNo${i}`];
-    const ball = createBallElement(num);
-    container.appendChild(ball);
+    container.appendChild(createBallElement(num));
   }
 
-  // 보너스 번호
   const bonusWrapper = document.createElement("div");
   bonusWrapper.className = "bonus-wrapper";
-  bonusWrapper.innerHTML = '<span style="margin: 0 7px;">+</span>';
-
-  const bonusBall = createBallElement(data.bnusNo);
-  bonusWrapper.appendChild(bonusBall);
+  bonusWrapper.innerHTML = '<span class="bonus-plus">+</span>';
+  bonusWrapper.appendChild(createBallElement(data.bnusNo));
   container.appendChild(bonusWrapper);
 }
 
-// 8. 모달 및 알림 관련 함수
+// 8. 결과 모달 열기 / 닫기
 function showResultModal(message, title = "✨ 황금 조합 분석 완료!") {
   const modal = document.getElementById("strategyModal");
-
-  //제목과 내용 교체
   document.getElementById("modalTitle").innerHTML = title;
   document.getElementById("modalMessage").innerHTML = message;
-
   modal.style.display = "flex";
 }
 
@@ -141,87 +240,48 @@ function closeModal() {
   }
 }
 
-// 2. ✨ 키보드 엔터(Enter) 감지 코드 추가 ✨
 document.addEventListener("keydown", function (event) {
   const modal = document.getElementById("strategyModal");
-
-  // 모달이 현재 화면에 보여지고 있을 때만 작동! (중요)
-  // (style.display가 'none'이 아니고, 모달이 존재할 때)
-  if (modal && modal.style.display !== "none") {
-    // 눌린 키가 'Enter' 라면?
-    if (event.key === "Enter") {
-      closeModal(); // 닫기 함수 실행
-    }
-
-    // (보너스 팁) 보통 모달은 'ESC' 키로도 많이 닫습니다. 이것도 넣어두면 편해요!
-    if (event.key === "Escape") {
+  if (modal && modal.style.display === "flex") {
+    if (event.key === "Enter" || event.key === "Escape") {
       closeModal();
     }
   }
 });
 
-function showStrategyInfo(strategy) {
-  const strategyNames = {
-    hotNumbers: "🔥 핫 번호 전략",
-    coldNumbers: "❄️ 콜드 번호 전략",
-    overdueNumbers: "⏰ 오버듀 번호 전략",
-  };
-  setTimeout(() => {
-    alert(
-      `사용된 전략: ${strategyNames[strategy]}\n\n이 전략은 과거 데이터 분석을 바탕으로 선택되었습니다.`,
-    );
-  }, 1000);
-}
-
-// [기능] 최근 10회차 리스트 그리기
+// 9. 최근 10회차 리스트 그리기
 function renderHistoryList() {
   const listContainer = document.getElementById("recentHistoryList");
-  if (!listContainer) return; // 에러 방지
+  if (!listContainer) return;
 
-  listContainer.innerHTML = ""; // 초기화
-
-  // 1. 최신 데이터 10개만 가져오기 (이미 최신순 정렬되어 있다고 가정)
-  // 데이터 구조: [1, 2, 3, 4, 5, 6, 7] (7번이 보너스)
+  listContainer.innerHTML = "";
   const recent10 = lottoHistory.slice(0, 10);
 
   recent10.forEach((row, index) => {
-    // 1. 회차 계산: (전체 길이 - 인덱스) = 현재 줄의 회차
     const roundNum = lottoHistory.length - index;
 
-    // 3. 한 줄(Row) 만들기
     const rowDiv = document.createElement("div");
     rowDiv.className = "history-row";
 
-    // 4. 왼쪽: 회차 뱃지
     const badge = document.createElement("span");
     badge.className = "round-badge";
-    badge.innerText = `${roundNum}회`; // 1204회, 1203회...
+    badge.innerText = `${roundNum}회`;
 
-    // 5. 오른쪽: 공 묶음
     const ballsDiv = document.createElement("div");
     ballsDiv.className = "ten-wrapper";
 
-    // 5-1. 당첨 번호 6개 그리기
     for (let i = 0; i < 6; i++) {
       const num = row[i];
-      // 기존 createBallElement 함수 대신, 직접 HTML 문자열로 넣는게 빠릅니다 (작은공 커스텀 위해)
-      // getBallColorClass는 ui.js에 있는 기존 함수 재사용!
       const colorClass = getBallColorClass(num);
-
-      // number-circle 클래스도 넣고, history-ball로 크기 덮어쓰기
-      const ballHtml = `<div class="number-circle ${colorClass} history-ball ten-ball">${num}</div>`;
-      ballsDiv.innerHTML += ballHtml;
+      ballsDiv.innerHTML += `<div class="number-circle ${colorClass} history-ball ten-ball">${num}</div>`;
     }
 
-    // 5-2. 더하기 기호 (+)
-    ballsDiv.innerHTML += `<span class="plus-sign ">+</span>`;
+    ballsDiv.innerHTML += `<span class="plus-sign">+</span>`;
 
-    // 5-3. 보너스 번호 (7번째 숫자 = 인덱스 6)
     const bonusNum = row[6];
     const bonusColor = getBallColorClass(bonusNum);
     ballsDiv.innerHTML += `<div class="number-circle ten-ball ${bonusColor}">${bonusNum}</div>`;
 
-    // 6. 합치기
     rowDiv.appendChild(badge);
     rowDiv.appendChild(ballsDiv);
     listContainer.appendChild(rowDiv);
@@ -229,42 +289,31 @@ function renderHistoryList() {
 }
 
 /* ==========================================
-   🚫 [보안] 무한 새로고침 방지 (Anti-F5 Spam)
-   - 3초 안에 5번 이상 새로고침하면 경고창 띄움
-   ========================================== */
+   무한 새로고침 방지 (Anti-F5 Spam)
+========================================== */
 (function () {
-  // 마지막 접속 시간과 횟수를 저장할 변수
-  const LIMIT_TIME = 3000; // 3초 (감시 시간)
-  const MAX_REFRESH = 5; // 5번 허용 (제한 횟수)
+  const LIMIT_TIME = 3000;
+  const MAX_REFRESH = 5;
 
-  // 로컬 스토리지에서 기록 가져오기
   let accessHistory = JSON.parse(
     localStorage.getItem("access_history") || "[]",
   );
   const now = Date.now();
 
-  // 1. 3초가 지난 기록은 삭제 (청소)
   accessHistory = accessHistory.filter((time) => now - time < LIMIT_TIME);
-
-  // 2. 현재 접속 시간 추가
   accessHistory.push(now);
-
-  // 3. 기록 저장
   localStorage.setItem("access_history", JSON.stringify(accessHistory));
 
-  // 4. 횟수 체크: 3초 안에 5번 이상 들어왔다면?
   if (accessHistory.length > MAX_REFRESH) {
     alert(
       "⚠️ 접속 요청이 너무 빠릅니다.\n서버 보호를 위해 잠시 후 다시 시도해주세요.",
     );
 
-    // (선택) 아예 화면을 하얗게 만들어버려서 버튼 못 누르게 하기
     document.body.innerHTML =
-      '<div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;"><h1>🚫 접속 제한</h1><p>새로고침이 너무 빠릅니다. 10초 뒤에 다시 접속해주세요.</p></div>';
+      '<div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;background:#f4f7fb;color:#0f172a;"><h1>🚫 접속 제한</h1><p style="margin-top:8px;color:#475569;">새로고침이 너무 빠릅니다. 10초 뒤에 다시 접속해주세요.</p></div>';
 
-    // 10초 뒤에 자동으로 새로고침 (풀어주기)
     setTimeout(() => {
-      localStorage.removeItem("access_history"); // 기록 초기화
+      localStorage.removeItem("access_history");
       location.reload();
     }, 10000);
   }

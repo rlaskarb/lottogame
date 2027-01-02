@@ -1,15 +1,17 @@
 /* =========================================================
-   하단 데이터 가이드 섹션 (애드센스 승인용 본문 영역)
+   하단 데이터 가이드 섹션
 ========================================================= */
 .guide-section {
   width: 100%;
-  margin: 50px auto 30px;
+  margin: 12px auto 36px;
 }
 
 .guide-section h2 {
-  font-size: 30px;
-  color: #f1f5f9;
-  margin-bottom: 20px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
 }
 
 .guide-grid {
@@ -19,28 +21,65 @@
 }
 
 .guide-card {
-  background: #181c26;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 15px;
-  padding: 24px 22px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.guide-card h3 {
-  font-size: 20px;
-  color: #feca57;
+.guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.guide-badge-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
   margin-bottom: 12px;
 }
 
+.guide-blue .guide-badge-icon {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+.guide-rose .guide-badge-icon {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+}
+.guide-violet .guide-badge-icon {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+}
+.guide-emerald .guide-badge-icon {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.guide-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
 .guide-card p {
-  font-size: 15px;
+  font-size: 0.9rem;
   line-height: 1.75;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   word-break: keep-all;
 }
 
 .guide-card strong {
-  color: #f1f5f9;
+  color: var(--text-primary);
   font-weight: 700;
 }
 
@@ -48,90 +87,88 @@
    하단 푸터 (Footer)
 ========================================================= */
 .site-footer {
-  width: 78%;
-  max-width: 1560px;
-  margin: 30px auto 50px;
-  padding: 24px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  width: min(100% - 32px, 1280px);
+  margin: 24px auto 48px;
+  padding: 24px 12px;
+  border-top: 1px solid var(--border);
   text-align: center;
-  color: #94a3b8;
-  font-size: 14px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
 .footer-links {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .footer-links a {
-  color: #cbd5e1;
+  color: var(--text-secondary);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
-  color: #feca57;
+  color: var(--primary);
 }
 
 .footer-divider {
   margin: 0 10px;
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--border-strong);
 }
 
 .footer-notice {
-  font-size: 13px;
+  font-size: 0.8rem;
   line-height: 1.6;
   margin-bottom: 6px;
   word-break: keep-all;
 }
 
 .footer-copy {
-  font-size: 12px;
-  color: #64748b;
+  font-size: 0.78rem;
+  color: #94a3b8;
 }
 
 /* =========================================================
    서브 페이지 공통 스타일 (about.html, privacy.html)
 ========================================================= */
 .subpage-container {
-  width: 90%;
-  max-width: 900px;
-  margin: 40px auto 60px;
+  width: min(100% - 24px, 900px);
+  margin: 36px auto 60px;
 }
 
 .subpage-card {
-  background: #181c26;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
   padding: 32px 28px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-card);
 }
 
 .subpage-card h1 {
-  font-size: 24px;
-  color: #f1f5f9;
+  font-size: 1.5rem;
+  color: var(--text-primary);
   margin-bottom: 8px;
 }
 
 .subpage-date {
-  font-size: 13px;
-  color: #94a3b8;
+  font-size: 0.85rem;
+  color: var(--text-muted);
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border);
 }
 
 .subpage-card h2 {
-  font-size: 19px;
-  color: #feca57;
+  font-size: 1.15rem;
+  color: var(--primary);
   margin: 24px 0 10px;
 }
 
 .subpage-card p,
 .subpage-card li {
-  font-size: 15px;
+  font-size: 0.94rem;
   line-height: 1.75;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   word-break: keep-all;
 }
 
@@ -141,64 +178,45 @@
 }
 
 .subpage-card a {
-  color: #60a5fa;
+  color: var(--primary);
 }
 
 .btn-back-home {
   display: inline-block;
   margin-top: 28px;
-  padding: 10px 22px;
-  background: #2563eb;
+  padding: 11px 22px;
+  background: var(--primary);
   color: #ffffff !important;
   text-decoration: none;
-  border-radius: 10px;
-  font-size: 15px;
+  border-radius: 12px;
+  font-size: 0.92rem;
   font-weight: 700;
   transition: background-color 0.2s ease;
 }
 
 .btn-back-home:hover {
-  background: #1d4ed8;
-}
-
-/* 가이드 & 푸터 반응형 */
-@media (max-width: 1900px) {
-  .site-footer {
-    width: 95%;
-  }
+  background: var(--primary-hover);
 }
 
 @media (max-width: 768px) {
-  .guide-section {
-    margin: 30px auto 20px;
-  }
-
-  .guide-section h2 {
-    font-size: 20px;
-  }
-
   .guide-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 12px;
   }
 
   .guide-card {
-    padding: 20px 15px;
+    padding: 18px 16px;
   }
 
   .guide-card h3 {
-    font-size: 16px;
+    font-size: 0.98rem;
   }
 
   .guide-card p {
-    font-size: 13px;
+    font-size: 0.85rem;
   }
 
   .subpage-card {
-    padding: 20px 15px;
-  }
-
-  .subpage-card h1 {
-    font-size: 20px;
+    padding: 22px 16px;
   }
 }
